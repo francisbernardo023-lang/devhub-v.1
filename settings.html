@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d18">
+    <title>Settings | DevHub</title>
+    <link rel="icon" href="devhublogo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <a href="dashboard.html" class="logo" aria-label="DevHub dashboard">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M16 3.5 28 10v12L16 28.5 4 22V10L16 3.5Z" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="m12 12-4 4 4 4m8-8 4 4-4 4m-2-10-4 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>devhub<span class="brand-period">.</span></span>
+            </a>
+
+            <p class="nav-label">WORKSPACE</p>
+            <nav aria-label="Main navigation">
+                <ul class="sidebar-nav">
+                    <li><a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Overview</a></li>
+                    <li><a class="nav-link" href="projects.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Projects</a></li>
+                    <li><a class="nav-link" href="ideas.html"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Ideas</a></li>
+                    <li><a class="nav-link is-active" href="settings.html" aria-current="page"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Settings</a></li>
+                </ul>
+            </nav>
+
+            <a class="sidebar-home" href="dashboard.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to overview</a>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="topbar-kicker">YOUR WORKSPACE</p>
+                    <h1>Settings</h1>
+                </div>
+            </header>
+
+            <section class="settings-section" aria-labelledby="preferences-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">PREFERENCES</p>
+                        <h2 id="preferences-title">Your settings</h2>
+                    </div>
+                </div>
+
+                <div class="category-buttons" role="group" aria-label="Filter settings by category">
+                    <button type="button" onclick="filterCategory('all')"><i class="fa-solid fa-border-all" aria-hidden="true"></i> All settings</button>
+                    <button type="button" onclick="filterCategory('Appearance')"><i class="fa-solid fa-palette" aria-hidden="true"></i> Appearance</button>
+                    <button type="button" onclick="filterCategory('Features')"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Features</button>
+                    <button type="button" onclick="filterCategory('Accessibility')"><i class="fa-solid fa-universal-access" aria-hidden="true"></i> Accessibility</button>
+                    <button type="button" onclick="filterCategory('Accounts')"><i class="fa-regular fa-user" aria-hidden="true"></i> Accounts</button>
+                </div>
+
+                <div class="items-container" aria-label="Settings list">
+                    <article class="item" data-category="Appearance">
+                        <span class="item-icon violet" aria-hidden="true"><i class="fa-solid fa-circle-half-stroke"></i></span>
+                        <span class="item-copy">
+                            <strong>Color scheme</strong>
+                            <small>Choose the look and feel of your workspace.</small>
+                        </span>
+                        <span class="item-category">Appearance</span>
+                        <i class="fa-solid fa-chevron-right item-arrow" aria-hidden="true"></i>
+                    </article>
+
+                    <article class="item" data-category="Features">
+                        <span class="item-icon mint" aria-hidden="true"><i class="fa-regular fa-folder-open"></i></span>
+                        <span class="item-copy">
+                            <strong>Pop-up files</strong>
+                            <small>Set how project files open in your workspace.</small>
+                        </span>
+                        <span class="item-category">Features</span>
+                        <i class="fa-solid fa-chevron-right item-arrow" aria-hidden="true"></i>
+                    </article>
+
+                    <article class="item" data-category="Accessibility">
+                        <span class="item-icon amber" aria-hidden="true"><i class="fa-solid fa-ear-listen"></i></span>
+                        <span class="item-copy">
+                            <strong>Screen reader support</strong>
+                            <small>Make workspace content easier to navigate.</small>
+                        </span>
+                        <span class="item-category">Accessibility</span>
+                        <i class="fa-solid fa-chevron-right item-arrow" aria-hidden="true"></i>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="settings.js"></script>
+</body>
+</html>

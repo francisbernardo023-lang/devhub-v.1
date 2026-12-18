@@ -3,52 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <meta name="theme-color" content="#090d18">
+    <title>Dashboard | DevHub</title>
+    <link rel="icon" href="devhublogo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
     <div class="dashboard">
-
         <aside class="sidebar">
-            <h2><a href="dashboard.html" class="logo">💻Dev Hub</a></h2>
-            <ul>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="ideas.html">Ideas</a></li>
-                <li><a href="settings.html">Settings</a></li>
-            </ul>
+            <a href="dashboard.html" class="logo" aria-label="DevHub dashboard">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M16 3.5 28 10v12L16 28.5 4 22V10L16 3.5Z" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="m12 12-4 4 4 4m8-8 4 4-4 4m-2-10-4 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>devhub<span class="brand-period">.</span></span>
+            </a>
+
+            <p class="nav-label">WORKSPACE</p>
+            <nav aria-label="Main navigation">
+                <ul class="sidebar-nav">
+                    <li><a class="nav-link is-active" href="dashboard.html" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> Overview</a></li>
+                    <li><a class="nav-link" href="projects.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Projects</a></li>
+                    <li><a class="nav-link" href="ideas.html"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Ideas</a></li>
+                    <li><a class="nav-link" href="settings.html"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Settings</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-note">
+                <span class="note-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                <p>Small steps add up.<small>Keep your momentum going.</small></p>
+            </div>
+
+            <button class="logout-btn" type="button"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Log out</button>
         </aside>
 
         <main class="main-content">
-
             <header class="topbar">
-                <h1>Dashboard</h1>
-                <button class="logout-btn">Logout</button>
+                <div>
+                    <p class="topbar-kicker">YOUR WORKSPACE</p>
+                    <h1>Overview</h1>
+                </div>
+                <button class="chatbot-btn" type="button" aria-label="Open DevHub assistant" title="DevHub assistant">
+                    <i class="fas fa-comments" aria-hidden="true"></i>
+                </button>
             </header>
 
-            <section class="welcome">
-                <h2>Welcome back 👋</h2>
-                <p>Let’s build something today.</p>
-            </section>
-            
-            <p id="current-date">Loading date...</p>
-
-
-            <section class="cards">
-                <div class="card" id="activeProjectsCard">
-                    <h3>Active Projects</h3>
-                    <p id="active-projects-count"></p>
+            <section class="welcome-panel" aria-labelledby="welcome-title">
+                <div class="welcome-copy">
+                    <p class="eyebrow"><span class="status-dot"></span> YOUR SPACE TO BUILD</p>
+                    <h2 id="welcome-title"><span id="greeting-text">Welcome back</span><span id="greeting-emoji" aria-hidden="true"> 👋</span></h2>
+                    <p>Let’s make a little progress on something meaningful today.</p>
                 </div>
-
-                <div class="card">
-                    <h3>Ideas Vault</h3>    
-                    <p>12 stored ideas</p>
+                <div class="welcome-time" aria-label="Current local date and time">
+                    <span class="time-label">YOUR LOCAL TIME</span>
+                    <time id="current-time">Loading time...</time>
+                    <time id="current-date">Loading date...</time>
                 </div>
-                <div class="bug tracker-card card" id="bugCatcher">
-                    <h3>Bug Tracker</h3>
-                    <p>bug count: <span id="bug-count:"></span></p>
-                </div>
+                <div class="welcome-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
             </section>
 
+            <section class="workspace-section" aria-labelledby="workspace-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">AT A GLANCE</p>
+                        <h2 id="workspace-title">Your workspace</h2>
+                    </div>
+                    <a class="view-projects" href="projects.html">View projects <span aria-hidden="true">↗</span></a>
+                </div>
+
+                <div class="cards">
+                    <a class="card project-card" href="projects.html" id="activeProjectsCard">
+                        <span class="card-icon violet" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+                        <span class="card-label">Projects in workspace</span>
+                        <strong class="card-value" id="active-projects-count" aria-live="polite">—</strong>
+                        <span class="card-note"><span class="mini-dot violet-dot"></span> Count from your project list</span>
+                        <span class="card-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a class="card ideas-card" href="ideas.html">
+                        <span class="card-icon mint" aria-hidden="true"><i class="fa-regular fa-lightbulb"></i></span>
+                        <span class="card-label">Ideas in your vault</span>
+                        <strong class="card-value">12</strong>
+                        <span class="card-note"><span class="mini-dot mint-dot"></span> A little inspiration saved</span>
+                        <span class="card-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <article class="card bug-card" id="bugCatcher">
+                        <span class="card-icon amber" aria-hidden="true"><i class="fa-solid fa-bug"></i></span>
+                        <span class="card-label">Open bugs</span>
+                        <strong class="card-value" id="bug-count">0</strong>
+                        <span class="card-note" id="bug-count-note"><span class="mini-dot amber-dot"></span> No open bugs reported</span>
+                    </article>
+                </div>
+            </section>
+
+            <section class="focus-panel" aria-label="Workspace reminder">
+                <span class="focus-mark" aria-hidden="true">✳</span>
+                <p><strong>Make room for deep work.</strong><span>Pick one thing, give it your focus, and let the small wins add up.</span></p>
+                <span class="focus-decoration" aria-hidden="true">DEVHUB / BUILD IN FLOW</span>
+            </section>
         </main>
     </div>
 

@@ -3,55 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d18">
     <title>Projects | DevHub</title>
+    <link rel="icon" href="devhublogo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="projects.css">
 </head>
 <body>
     <div class="projects">
         <aside class="sidebar">
-            <h2><a href="dashboard.html" class="logo">💻Dev Hub</a></h2>
-            <ul>
-                <li><a href="projects.html" aria-current="page">Projects</a></li>
-                <li><a href="ideas.html">Ideas</a></li>
-                <li><a href="settings.html">Settings</a></li>
-            </ul>
+            <a href="dashboard.html" class="logo" aria-label="DevHub dashboard">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M16 3.5 28 10v12L16 28.5 4 22V10L16 3.5Z" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="m12 12-4 4 4 4m8-8 4 4-4 4m-2-10-4 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>devhub<span class="brand-period">.</span></span>
+            </a>
+
+            <p class="nav-label">WORKSPACE</p>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="dashboard.html" class="nav-link"><i class="fa-solid fa-house" aria-hidden="true"></i> Overview</a></li>
+                    <li><a href="projects.html" class="nav-link is-active" aria-current="page"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Projects</a></li>
+                    <li><a href="ideas.html" class="nav-link"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Ideas</a></li>
+                    <li><a href="settings.html" class="nav-link"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Settings</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-note">
+                <span class="note-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                <p>Small steps add up.<small>Keep your momentum going.</small></p>
+            </div>
+            <a class="sidebar-home" href="dashboard.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to overview</a>
         </aside>
 
         <main class="main-content">
-            <header class="page-header">
+            <header class="topbar">
                 <div>
-                    <p class="eyebrow">DEVHUB WORKSPACE</p>
+                    <p class="topbar-kicker">YOUR WORKSPACE</p>
                     <h1>Projects</h1>
-                    <p class="page-description">Keep track of what you’re building.</p>
                 </div>
-                <a href="new-project.html" class="primary-btn">+ Create Project</a>
+                <a href="new-project.html" class="primary-btn"><span aria-hidden="true">+</span> Create project <span aria-hidden="true">↗</span></a>
             </header>
 
-            <section aria-labelledby="existing-projects-heading">
-                <h2 id="existing-projects-heading" class="section-title">Existing projects</h2>
+            <section class="projects-intro" aria-labelledby="existing-projects-heading">
+                <div>
+                    <p class="eyebrow"><span class="status-dot"></span> IDEAS IN MOTION</p>
+                    <h2 id="existing-projects-heading">Your work, in progress.</h2>
+                    <p class="page-description">A home for the things you’re building and the milestones ahead.</p>
+                </div>
+                <div class="project-total-badge">
+                    <span class="total-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
+                    <span><strong id="project-total" aria-live="polite">2 projects</strong><small>in your workspace</small></span>
+                </div>
+            </section>
+
+            <div class="collection-heading">
+                <h2>Project collection</h2>
+                <p>Hover, focus, or open a case to take a closer look.</p>
+            </div>
+
+            <section aria-label="Project collection">
                 <div id="projects" class="project-grid">
                     <article class="project-card">
-                        <div class="card-heading">
-                            <span class="project-icon" aria-hidden="true">🎮</span>
-                            <span class="status status-progress">In Progress</span>
+                        <div class="project-art art-violet" aria-hidden="true">
+                            <span class="case-shadow"></span>
+                            <span class="case-folder folder-one"></span>
+                            <span class="case-folder folder-two"></span>
+                            <span class="case-base">
+                                <span class="case-seam"></span>
+                                <span class="case-clasp"></span>
+                            </span>
+                            <span class="case-lid"><span class="case-handle"></span></span>
+                            <span class="case-paper"><strong>LEVEL 001</strong><small>BUILD · PLAY · REPEAT</small></span>
+                            <span class="art-sparkle sparkle-one">✳</span>
+                            <span class="art-sparkle sparkle-two">✦</span>
                         </div>
-                        <h3>Game Development “Platformer”</h3>
-                        <p class="project-description">A platformer game currently in development.</p>
-                        <p class="project-date">Last updated <time datetime="N/A">N/A</time></p>
+                        <div class="card-content">
+                            <div class="card-heading">
+                                <span class="project-icon icon-violet" aria-hidden="true">🎮</span>
+                                <span class="status status-progress"><span></span> In progress</span>
+                            </div>
+                            <h3>Game Development “Platformer”</h3>
+                            <p class="project-description">A platformer game currently in development.</p>
+                            <div class="project-footer">
+                                <p class="project-date"><i class="fa-regular fa-clock" aria-hidden="true"></i> Last updated <time datetime="N/A">N/A</time></p>
+                                <button class="case-toggle" type="button" data-case-toggle aria-pressed="false">
+                                    <span>Open case</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="project-card projects2">
-                        <div class="card-heading">
-                            <span class="project-icon" aria-hidden="true">♠️</span>
-                            <span class="status status-partial">Partially Completed</span>
+                    <article class="project-card">
+                        <div class="project-art art-amber" aria-hidden="true">
+                            <span class="case-shadow"></span>
+                            <span class="case-folder folder-one"></span>
+                            <span class="case-folder folder-two"></span>
+                            <span class="case-base">
+                                <span class="case-seam"></span>
+                                <span class="case-clasp"></span>
+                            </span>
+                            <span class="case-lid"><span class="case-handle"></span></span>
+                            <span class="case-paper"><strong>LEVEL 002</strong><small>SHUFFLE · DEAL · PLAY</small></span>
+                            <span class="art-sparkle sparkle-one">✳</span>
+                            <span class="art-sparkle sparkle-two">✦</span>
                         </div>
-                        <h3>
-                            <a class="project-link" href="https://github.com/francisbernardo023-lang/a-meh-poker-game-i-guess" target="_blank" rel="noopener noreferrer">
-                                Poker Game <span aria-hidden="true">↗</span>
-                            </a>
-                        </h3>
-                        <p class="project-description">A poker game project hosted on GitHub.</p>
-                        <p class="project-date">Last updated <time datetime="2026-11-06">November 6, 2026</time></p>
+                        <div class="card-content">
+                            <div class="card-heading">
+                                <span class="project-icon icon-amber" aria-hidden="true">♠</span>
+                                <span class="status status-partial"><span></span> Partially completed</span>
+                            </div>
+                            <h3>
+                                <a class="project-link" href="https://github.com/francisbernardo023-lang/a-meh-poker-game-i-guess" target="_blank" rel="noopener noreferrer">
+                                    Poker Game <span aria-hidden="true">↗</span>
+                                </a>
+                            </h3>
+                            <p class="project-description">A poker game project hosted on GitHub.</p>
+                            <div class="project-footer">
+                                <p class="project-date"><i class="fa-regular fa-clock" aria-hidden="true"></i> Last updated <time datetime="2026-11-06">November 6, 2026</time></p>
+                                <button class="case-toggle" type="button" data-case-toggle aria-pressed="false">
+                                    <span>Open case</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </section>
